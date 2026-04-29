@@ -16,7 +16,7 @@ import { ApiService } from '../../services/api.service';
         <div class="card p-3 sidebar-list sticky-panel">
           <div class="d-flex justify-content-between align-items-center mb-2">
             <h5 class="mb-0">Jobs</h5>
-            <button class="btn btn-sm btn-outline-primary" (click)="collapsed=!collapsed">{{ collapsed ? 'Open' : 'Small' }}</button>
+            <button class="btn btn-sm btn-outline-primary" (click)="collapsed=!collapsed">{{ collapsed ? 'Expand' : 'Collapse' }}</button>
           </div>
           <button class="sidebar-item" [class.active]="selected?.id===app.id" *ngFor="let app of apps" (click)="select(app)">
             <strong>{{ collapsed ? app.role_title.slice(0,12)+'...' : app.role_title }}</strong>
