@@ -1,0 +1,1 @@
+const pool=require('../config/db');module.exports=async function logActivity(userId,action,details=''){try{await pool.query('INSERT INTO activity_logs (user_id,action,details) VALUES ($1,$2,$3)',[userId,action,details])}catch(e){console.error('Activity log failed:',e.message)}};

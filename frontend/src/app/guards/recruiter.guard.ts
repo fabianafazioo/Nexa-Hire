@@ -1,0 +1,1 @@
+import { CanActivateFn,Router } from '@angular/router';import { inject } from '@angular/core';import { AuthService } from '../services/auth.service';export const recruiterGuard:CanActivateFn=()=>{const a=inject(AuthService),r=inject(Router);if(a.isRecruiter())return true;r.navigate(['/dashboard']);return false};

@@ -1,0 +1,1 @@
+const jwt=require('jsonwebtoken');require('dotenv').config();module.exports=(req,res,next)=>{const h=req.headers.authorization;if(!h||!h.startsWith('Bearer '))return res.status(401).json({message:'Please log in first.'});try{req.user=jwt.verify(h.split(' ')[1],process.env.JWT_SECRET);next()}catch{return res.status(401).json({message:'Invalid or expired session.'})}};
