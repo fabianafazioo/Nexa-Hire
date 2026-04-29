@@ -1,56 +1,50 @@
-# NexaHire V4
+# NexaHire – AI Job Application Tracker
 
-This version includes:
-- Forgot password demo flow
-- Job seeker and recruiter roles
-- US-only state dropdowns
-- Zipcode fields
-- Fixed resume saving/replacing
-- Job seeker messages restricted to recruiter-started conversations
-- Search bar for messages
-- Recruiter search using dropdown state and zipcode
-- Applications page with sidebar job list
-- AI Interview Studio with sidebar, tabs, and persistent chatbot
-- Cleaner chatbot formatting without visible markdown symbols
 
-## Backend
-```bash
-cd backend
-cp .env.example .env
-psql -d job_application_tracker -f schema.sql
-npm install
-npm run dev
-```
+NexaHire is a full-stack web app that helps people track job applications, improve their resume, and practice interviews using AI.
+It also allows recruiters to find and message job seekers.
 
-Make sure `.env` says:
-```env
-PORT=5001
-DATABASE_URL=postgres://fabianafazio@localhost:5432/job_application_tracker
-JWT_SECRET=mysecret123
-OPENAI_API_KEY=
-```
+## Users
 
-## Frontend
-```bash
-cd frontend
-npm install
-npm start
-```
+Job Seeker
+- Create profile + upload resume
+- Add and track job application
+- Get an AI match score for each job
+- Practice interviews with an AI chatbot
+- Message recruiters
 
-Open http://localhost:4200
+Recruiter
+- Create company profile
+- Search job seekers by state + zipcode
+- View resumes
+- Save favorites
+- Message candidates
 
-Forgot password returns the reset token on screen for demo. In production, it would be emailed.
+🤖 AI Features
+- Personalized interview questions based on the job
+- Key skills to know for each role
+- Resume improvement suggestions
+- Chatbot that: asks interview questions, analyzes answers, gives feedback
 
-## V5 AI Interview Fixes
+🛠 Tech Stack
+Frontend:
+- Angular
+- Bootstrap
+Backend:
+- Node.js
+- Express
+Database:
+- PostgreSQL (Neon)
+AI:
+- OpenAI API
+Deployment:
+- Vercel (frontend)
+- Render (backend)
+- Neon (database)
 
-This version improves the AI Interview Studio:
-
-- AI questions are generated from the exact job description, company, role, and user profile/resume.
-- Skills to know are generated from the job description.
-- Resume improvements compare the user's saved profile/resume experience to the selected job.
-- Chatbot is larger and easier to read.
-- Chatbot now starts correctly: if the user says "let's start", it asks the first interview question instead of giving feedback.
-- Chatbot gives feedback after real answers and then moves to the next question.
-- Recruiters can view resumes from Job Seekers and Favorites when a resume exists.
-
-If you already generated old generic AI guides, click "Regenerate AI Guide" inside AI Interview Studio.
+💡 Goal
+This project helps users:
+- Stay organized during job search
+- Improve interview skills
+- Connect with recruiters
+- Get hired faster

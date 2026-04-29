@@ -1,1 +1,1 @@
-export const environment={apiUrl:'http://localhost:5001/api',uploadUrl:'http://localhost:5001'};
+export const environment={apiUrl:'https://nexa-hire-backend.onrender.com/api',uploadUrl:'https://nexa-hire-backend.onrender.com/api'};
